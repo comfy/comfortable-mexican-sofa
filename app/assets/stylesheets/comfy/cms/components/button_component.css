@@ -32,5 +32,11 @@ comfy--cms--button-component {
         background-color: var(--slate-100);
       }
     }
+    &.danger {
+      a, button {
+        color:        var(--red-500);
+        border-color: var(--red-300);
+      }
+    }
   }
 }

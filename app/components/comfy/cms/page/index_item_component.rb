@@ -24,9 +24,9 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
         - path = edit_comfy_admin_cms_site_page_path(@site, @page)
         = render Comfy::Cms::ButtonComponent.new(t(".edit"), path, type: %i[small secondary])
 
-        -# - path = comfy_admin_cms_site_page_path(@site, @page)
-        -# - data = { turbo_method: :delete, turbo_confirm: t(".are_you_sure") }
-        -# = render Comfy::Cms::ButtonComponent.new(t(".delete"), path, button: true, data: data, type: %i[small danger])
+        - path = comfy_admin_cms_site_page_path(@site, @page)
+        - data = { turbo_confirm: t(".are_you_sure") }
+        = render Comfy::Cms::ButtonComponent.new(t(".delete"), path, button: true, method: :delete, data: data, type: %i[small secondary danger])
 
     - if @tree_node.children.any?
       .page-children
