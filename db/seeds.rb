@@ -8,7 +8,7 @@ site = Comfy::Cms::Site.create!(
 layout = site.layouts.create!(
   label:      "Example Layout",
   identifier: "example",
-  content:    "{{ cms:wysiwyg:content }}"
+  content:    "{{ cms:wysiwyg content }}"
 )
 
 root_page = site.pages.create!(

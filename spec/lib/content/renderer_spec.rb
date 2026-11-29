@@ -148,6 +148,13 @@ RSpec.describe ComfortableMexicanSofa::Content::Renderer do
         renderer.nodes(tokens)
       end.to raise_error(described_class::SyntaxError, "Unrecognized tag: {{cms:invalid}}")
     end
+
+    it "errors out on malformed params" do
+      tokens = renderer.tokenize("{{cms:text:invalid}}")
+      expect do
+        renderer.nodes(tokens)
+      end.to raise_error(described_class::SyntaxError, "Malformed tag: {{cms:text:invalid}}")
+    end
   end
 
   describe "#sanitize_erb" do

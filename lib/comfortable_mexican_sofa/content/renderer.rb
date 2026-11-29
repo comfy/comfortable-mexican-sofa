@@ -23,27 +23,20 @@ class ComfortableMexicanSofa::Content::Renderer
   # tags are in this format: {{ cms:tag_class params }}
   TAG_REGEX = /\{\{\s*?cms:(?<class>\w+)(?<params>.*?)\}\}/
 
-  # @return [Hash<String, Class<ComfortableMexicanSofa::Content::Tag>>]
   def self.tags
     @tags ||= {}
   end
 
-  # @param [String] name
-  # @param [Class<ComfortableMexicanSofa::Content::Tag>] klass
   def self.register_tag(name, klass)
     tags[name.to_s] = klass
   end
 
-  # @param [Comfy::Cms::WithFragments, nil] context
   def initialize(context)
     @context = context
     @depth   = 0
   end
 
-  # This is how we render content out. Takes context (cms page) and content
-  # nodes
-  # @param [Array<String, ComfortableMexicanSofa::Content::Tag>]
-  # @param [Boolean] allow_erb
+  # This is how we render content out. Takes context (cms page) and content nodes
   def render(nodes, allow_erb = ComfortableMexicanSofa.config.allow_erb)
     if (@depth += 1) > MAX_DEPTH
       raise Error, "Deep tag nesting or recursive nesting detected"
@@ -70,7 +63,6 @@ class ComfortableMexicanSofa::Content::Renderer
   end
 
   # Splitting text with tags into tokens we can process down the line
-  # @return [Array<String, {Symbol => String}>]
   def tokenize(string)
     tokens = []
     ss = StringScanner.new(string.to_s)
@@ -91,23 +83,25 @@ class ComfortableMexicanSofa::Content::Renderer
   # Constructing node tree for content. It's a list of strings and tags with
   # their own `nodes` method that has array of strings and tags with their own
   # `nodes` method that... you get the idea.
-  # @param [Array<String, {Symbol => String}>] tokens
-  # @return [Array<String, ComfortableMexicanSofa::Content::Tag>]
   def nodes(tokens)
     tokens.map do |token|
       case token
 
       # tag signature
       when Hash
-        # @type [Class<ComfortableMexicanSofa::Content::Tag>]
         klass =
           self.class.tags[token[:tag_class]] ||
           raise(SyntaxError, "Unrecognized tag: #{token[:source]}")
 
-        # @type [ComfortableMexicanSofa::Content::Tag]
+        begin
+          tag_params = ComfortableMexicanSofa::Content::ParamsParser.new(token[:tag_params]).params
+        rescue ComfortableMexicanSofa::Content::ParamsParser::Error
+          raise(SyntaxError, "Malformed tag: #{token[:source]}")
+        end
+
         klass.new(
           context: @context,
-          params:  ComfortableMexicanSofa::Content::ParamsParser.new(token[:tag_params]).params,
+          params:  tag_params,
           source:  token[:source]
         )
 
