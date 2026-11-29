@@ -6,8 +6,12 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
   haml_template <<~HAML
     .page
       .toggle
-        = t(".toggle")
-        = helpers.inline_svg_tag("comfy/caret.svg")
+        - if @tree_node.children.any?
+          - data = { "components--page--index-item_target": "button", action: "click->components--page--index-item#toggle"}
+          = button_tag(type: "button", data: data, aria: { expanded: true, controls: dom_id(@page, :children) }) do
+            %span.sr-only
+              = t(".toggle")
+            = helpers.inline_svg_tag("comfy/caret.svg", aria: { hidden: true }, focusable: false)
       .icon
         = helpers.inline_svg_tag("comfy/page.svg")
       .info
@@ -29,7 +33,7 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
         = render Comfy::Cms::ButtonComponent.new(t(".delete"), path, button: true, method: :delete, data: data, type: %i[small secondary danger])
 
     - if @tree_node.children.any?
-      .page-children
+      .page-children{data: { "components--page--index-item_target": "children" }, id: dom_id(@page, :children)}
         = render Comfy::Cms::Page::IndexItemComponent.with_collection(@tree_node.children)
   HAML
 
@@ -37,5 +41,13 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
     @tree_node = tree_node
     @page      = tree_node.item
     @site      = @page.site
+  end
+
+  def component_html_options
+    {
+      data: {
+        controller: "components--page--index-item"
+      }
+    }
   end
 end

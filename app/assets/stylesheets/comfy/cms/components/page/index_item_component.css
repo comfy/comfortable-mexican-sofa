@@ -7,8 +7,11 @@ comfy--cms--page--index-item-component {
     gap:              0.5rem;
     margin-bottom:    0.5rem;
     padding:          0.5rem;
-    .toggle svg {
-      height: 1rem;
+    .toggle {
+      width: 1rem;
+      svg {
+        width: 1rem;
+      }
     }
     .icon svg {
       height: 2rem;
@@ -21,10 +24,12 @@ comfy--cms--page--index-item-component {
       margin-left: auto;
       display:     flex;
       gap:         0.25rem;
-
     }
   }
   .page-children {
     margin-left: 1.5rem;
+    &.hidden {
+      display: none;
+    }
   }
 }

@@ -13,7 +13,7 @@ class Comfy::Cms::Page::LayoutSelectComponent < Comfy::BaseComponent
   def component_html_options
     {
       data: {
-        controller: "components--layout-select"
+        controller: "components--page--layout-select"
       }
     }
   end
