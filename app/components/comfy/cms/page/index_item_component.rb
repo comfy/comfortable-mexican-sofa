@@ -8,7 +8,7 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
       .toggle
         - if @tree_node.children.any?
           - data = { "components--page--index-item_target": "button", action: "click->components--page--index-item#toggle"}
-          = button_tag(type: "button", data: data, aria: { expanded: true, controls: dom_id(@page, :children) }) do
+          = button_tag(type: "button", data: data, aria: { expanded: expanded?, controls: dom_id(@page, :children) }) do
             %span.sr-only
               = t(".toggle")
             = helpers.inline_svg_tag("comfy/caret.svg", aria: { hidden: true }, focusable: false)
@@ -19,8 +19,7 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
         .url
           = link_to @page.url, @page.url, target: "_blank"
       .categories
-        - @page.categories.each do |category|
-          = category.label
+        = render Comfy::Cms::CategoriesComponent.new(record: @page)
       .links
         - path = new_comfy_admin_cms_site_page_path(@site, parent_id: @page.id)
         = render Comfy::Cms::ButtonComponent.new(t(".add_child_page"), path, type: %i[small secondary])
@@ -33,7 +32,8 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
         = render Comfy::Cms::ButtonComponent.new(t(".delete"), path, button: true, method: :delete, data: data, type: %i[small secondary danger])
 
     - if @tree_node.children.any?
-      .page-children{data: { "components--page--index-item_target": "children" }, id: dom_id(@page, :children)}
+      - css_class = expanded?? "" : "hidden"
+      .page-children{class: css_class, data: { "components--page--index-item_target": "children" }, id: dom_id(@page, :children)}
         = render Comfy::Cms::Page::IndexItemComponent.with_collection(@tree_node.children)
   HAML
 
@@ -46,8 +46,20 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
   def component_html_options
     {
       data: {
-        controller: "components--page--index-item"
+        controller:                              "components--page--index-item",
+        "components--page--index-item-id-value": @page.id
       }
     }
+  end
+
+  def expanded?
+    @page.root? || @page.id.in?(expanded_page_ids)
+  end
+
+  def expanded_page_ids
+    cookie_data = helpers.cookies[:comfy_cms_expanded_page_ids]
+    return [] if cookie_data.blank?
+
+    JSON.parse(cookie_data)
   end
 end

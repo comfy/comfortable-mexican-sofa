@@ -9,8 +9,14 @@ comfy--cms--page--index-item-component {
     padding:          0.5rem;
     .toggle {
       width: 1rem;
-      svg {
-        width: 1rem;
+      button {
+        svg {
+          width:      1rem;
+          transition: transform 0.1s ease-out;
+        }
+        &[aria-expanded="true"] svg {
+          transform: rotate(90deg);
+        }
       }
     }
     .icon svg {
