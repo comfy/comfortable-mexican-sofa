@@ -26,10 +26,13 @@ comfy--cms--page--index-item-component {
     .info .url {
       font-size: var(--font-size-xs);
     }
-    .links {
+    .categories {
+      min-width:   20rem;
       margin-left: auto;
-      display:     flex;
-      gap:         0.25rem;
+    }
+    .links {
+      display: flex;
+      gap:     0.25rem;
     }
   }
   .page-children {

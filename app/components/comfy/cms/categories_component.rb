@@ -3,7 +3,7 @@
 class Comfy::Cms::CategoriesComponent < Comfy::BaseComponent
   haml_template <<~HAML
     - @record.categories.each do |category|
-      = url_with_categories(category: category)
+      = link_for_category(category: category)
   HAML
 
   def initialize(record:)
@@ -14,12 +14,15 @@ class Comfy::Cms::CategoriesComponent < Comfy::BaseComponent
     @record.categories.any?
   end
 
-  def url_with_categories(category:)
-    categories = categories_from_url + [category.label]
-    helpers.link_to category.label, { categories: categories.uniq }
-  end
+  def link_for_category(category:)
+    selected_categories = Array.wrap(helpers.params[:categories])
 
-  def categories_from_url
-    Array.wrap(helpers.params[:categories])
+    if category.label.in?(selected_categories)
+      categories = selected_categories - [category.label]
+      helpers.link_to category.label, { categories: categories }, class: "selected"
+    else
+      categories = selected_categories + [category.label]
+      helpers.link_to category.label, { categories: categories }
+    end
   end
 end
