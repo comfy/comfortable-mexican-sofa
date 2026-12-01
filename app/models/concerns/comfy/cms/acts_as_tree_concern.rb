@@ -28,12 +28,16 @@ module Comfy::Cms::ActsAsTreeConcern
     end
 
     def tree
-      records = all.reject(&:new_record?)
+      all_ids = all.to_set(&:id)
 
-      grouped_records =
-        records.group_by(&:parent_id).transform_values do |grouping|
-          grouping.sort_by(&:position)
-        end
+      grouped_records = all.group_by do |record|
+        # This will also collect orphan records in case their parents got filtered out
+        all_ids.include?(record.parent_id) ? record.parent_id : nil
+      end
+
+      grouped_records.transform_values! do |grouping|
+        grouping.sort_by(&:position)
+      end
 
       walk_tree = lambda do |parent_id = nil|
         grouped_records.fetch(parent_id, []).map do |child|

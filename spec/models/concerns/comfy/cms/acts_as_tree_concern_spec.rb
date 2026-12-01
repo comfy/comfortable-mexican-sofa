@@ -78,12 +78,14 @@ RSpec.describe Comfy::Cms::ActsAsTreeConcern do
       expect(Comfy::Cms::Page.tree).to eq(expected)
     end
 
-    it "doesn't crash if there's a non-persisted object in the list" do
-      expect do
-        site = comfy_cms_sites(:default)
-        site.pages.new
-        Comfy::Cms::Page.tree
-      end.not_to raise_error
+    it "also includes orphans (when filtering collections)" do
+      expected = [
+        described_class::TreeNode.new(item: page_a_child, children: []),
+        described_class::TreeNode.new(item: root_page, children: [
+          described_class::TreeNode.new(item: page_b, children: [])
+        ])
+      ]
+      expect(Comfy::Cms::Page.where.not(id: page_a.id).tree).to eq(expected)
     end
   end
 

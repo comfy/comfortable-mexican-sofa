@@ -48,9 +48,10 @@ RSpec.configure do |config|
     metadata[:type] = :component
   end
 
-  config.include ViewComponent::TestHelpers,       type: :component
-  config.include ViewComponent::SystemTestHelpers, type: :component
-  config.include Capybara::RSpecMatchers,          type: :component
+  config.include ViewComponent::TestHelpers,           type: :component
+  config.include ViewComponent::SystemTestHelpers,     type: :component
+  config.include Capybara::RSpecMatchers,              type: :component
+  config.include Rails.application.routes.url_helpers, type: :component
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [

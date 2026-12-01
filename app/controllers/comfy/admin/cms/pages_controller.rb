@@ -18,14 +18,9 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
 
     @pages = @site.pages.includes(:categories)
 
-#     @pages_by_parent = pages_grouped_by_parent
-#
-#     @pages =
-#       if params[:categories].present?
-#         @site.pages.includes(:categories).for_category(params[:categories]).order(:label)
-#       else
-#         [@site.pages.root].compact
-#       end
+    if params[:categories].present?
+      @pages = @pages.for_category(params[:categories]).order(:label)
+    end
   end
 
   def new
@@ -70,16 +65,6 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
       locals:  { record: @page, scope: :page },
       layout:  false
     )
-  end
-
-  def toggle_branch
-    @pages_by_parent = pages_grouped_by_parent
-    @page = @site.pages.find(params[:id])
-    s   = (session[:cms_page_tree] ||= [])
-    id  = @page.id.to_s
-    s.member?(id) ? s.delete(id) : s << id
-  rescue ActiveRecord::RecordNotFound
-    render nothing: true
   end
 
 protected
