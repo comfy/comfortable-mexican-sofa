@@ -48,6 +48,8 @@ RSpec.configure do |config|
     metadata[:type] = :component
   end
 
+  config.include HtmlMatcher
+
   config.include ViewComponent::TestHelpers,           type: :component
   config.include ViewComponent::SystemTestHelpers,     type: :component
   config.include Capybara::RSpecMatchers,              type: :component

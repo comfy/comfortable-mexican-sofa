@@ -13,12 +13,14 @@ RSpec.describe Comfy::Cms::CategoriesComponent do
       with_request_url(comfy_admin_cms_site_files_path(site)) do
         render_inline(component)
       end
-      expect(page).to have_css("comfy--cms--categories-component a")
-      expect(page).to have_link(
-        category.label,
-        href:  comfy_admin_cms_site_files_path(site, categories: [category.label]),
-        class: ""
-      )
+
+      expect(page).to have_tag("comfy--cms--categories-component") do
+        with_tag("a", text: category.label, with: {
+          href: comfy_admin_cms_site_files_path(site, categories: [category.label])
+        }, without: {
+          class: "selected"
+        })
+      end
     end
 
     it "renders link for selected category" do
@@ -26,12 +28,12 @@ RSpec.describe Comfy::Cms::CategoriesComponent do
         render_inline(component)
       end
 
-      expect(page).to have_css("comfy--cms--categories-component a")
-      expect(page).to have_link(
-        category.label,
-        href:  comfy_admin_cms_site_files_path(site, categories: []),
-        class: "selected"
-      )
+      expect(page).to have_tag("comfy--cms--categories-component") do
+        with_tag("a", text: category.label, with: {
+          href:  comfy_admin_cms_site_files_path(site, categories: []),
+          class: "selected"
+        })
+      end
     end
   end
 
