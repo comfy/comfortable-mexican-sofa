@@ -12,7 +12,7 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
             %span.sr-only
               = t(".toggle")
             = helpers.inline_svg_tag("comfy/caret.svg", aria: { hidden: true }, focusable: false)
-      .icon
+      .icon{class: dragger_class }
         = helpers.inline_svg_tag("comfy/page.svg")
       .info
         = link_to @page.label, edit_comfy_admin_cms_site_page_path(@site, @page)
@@ -33,14 +33,17 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
 
     - if @tree_node.children.any?
       - css_class = expanded?? "" : "hidden"
-      .page-children{class: css_class, data: { "components--page--index-item_target": "children" }, id: dom_id(@page, :children)}
+      - data = { "components--page--index-item_target": "children" }
+      - data[:controller] = "sortable" if @tree_node.children.count > 1
+      .page-children{class: css_class, data: data, id: dom_id(@page, :children)}
         = render Comfy::Cms::Page::IndexItemComponent.with_collection(@tree_node.children)
   HAML
 
-  def initialize(tree_node:)
-    @tree_node = tree_node
-    @page      = tree_node.item
-    @site      = @page.site
+  def initialize(tree_node:, tree_node_iteration: nil)
+    @tree_node           = tree_node
+    @tree_node_iteration = tree_node_iteration
+    @page                = tree_node.item
+    @site                = @page.site
   end
 
   def component_html_options
@@ -54,6 +57,10 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
 
   def expanded?
     @page.root? || @page.id.in?(expanded_page_ids)
+  end
+
+  def dragger_class
+    @tree_node_iteration.size > 1 ? "sortable-handle" : ""
   end
 
   def expanded_page_ids

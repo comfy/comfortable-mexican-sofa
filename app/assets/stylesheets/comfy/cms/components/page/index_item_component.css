@@ -1,4 +1,5 @@
 comfy--cms--page--index-item-component {
+  display: block;
   .page {
     background-color: white;
     border-radius:    0.25rem;
@@ -39,6 +40,12 @@ comfy--cms--page--index-item-component {
     margin-left: 1.5rem;
     &.hidden {
       display: none;
+    }
+  }
+
+  &.sortable-chosen {
+    .page {
+      background-color: red;
     }
   }
 }
