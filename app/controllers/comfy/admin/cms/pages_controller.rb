@@ -7,7 +7,7 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
 
   before_action :check_for_layouts, only: %i[new edit]
   before_action :build_page,        only: %i[new create]
-  before_action :load_page,         only: %i[edit update destroy]
+  before_action :load_page,         only: %i[edit update destroy move]
 
   before_action :authorize
 
@@ -54,6 +54,11 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
     @page.destroy
     flash[:success] = I18n.t("comfy.admin.cms.pages.deleted")
     redirect_to action: :index
+  end
+
+  def move
+    @page.move_to(params[:position])
+    head :ok
   end
 
   def form_fragments

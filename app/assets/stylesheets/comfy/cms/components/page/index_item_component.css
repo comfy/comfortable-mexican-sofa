@@ -20,9 +20,14 @@ comfy--cms--page--index-item-component {
         }
       }
     }
-    .icon svg {
-      height: 2rem;
-      color:  var(--gray-500);
+    .icon {
+      &.sortable-handle {
+        cursor: move;
+      }
+      svg {
+        height: 2rem;
+        color:  var(--gray-500);
+      }
     }
     .info .url {
       font-size: var(--font-size-xs);
@@ -45,7 +50,7 @@ comfy--cms--page--index-item-component {
 
   &.sortable-chosen {
     .page {
-      background-color: red;
+      background-color: var(--blue-100);
     }
   }
 }

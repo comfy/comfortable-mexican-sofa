@@ -34,7 +34,7 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
     - if @tree_node.children.any?
       - css_class = expanded?? "" : "hidden"
       - data = { "components--page--index-item_target": "children" }
-      - data[:controller] = "sortable" if @tree_node.children.count > 1
+      - data[:controller] = "sortable" if unfiltered? && @tree_node.children.count > 1
       .page-children{class: css_class, data: data, id: dom_id(@page, :children)}
         = render Comfy::Cms::Page::IndexItemComponent.with_collection(@tree_node.children)
   HAML
@@ -50,7 +50,8 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
     {
       data: {
         controller:                              "components--page--index-item",
-        "components--page--index-item-id-value": @page.id
+        "components--page--index-item-id-value": @page.id,
+        move_path:                               move_comfy_admin_cms_site_page_path(@site, @page)
       }
     }
   end
@@ -59,8 +60,18 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
     @page.root? || @page.id.in?(expanded_page_ids)
   end
 
+  # When we filter by categories, tree is not complete, so it makes no sense to re-arrange items
+  def unfiltered?
+    helpers.params[:categories].nil?
+  end
+
+  # We can drag things if there are sibling view components
   def dragger_class
-    @tree_node_iteration.size > 1 ? "sortable-handle" : ""
+    if unfiltered? && @tree_node_iteration&.size.to_i > 1
+      "sortable-handle"
+    else
+      ""
+    end
   end
 
   def expanded_page_ids

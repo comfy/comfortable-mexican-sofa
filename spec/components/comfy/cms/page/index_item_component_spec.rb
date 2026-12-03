@@ -65,5 +65,18 @@ RSpec.describe Comfy::Cms::Page::IndexItemComponent do
         })
       end
     end
+
+    it "renders with sortable things" do
+      render_inline(described_class.with_collection(Comfy::Cms::Page.tree))
+
+      expect(page).to have_tag(".page-children", with: {
+        "data-controller": "sortable"
+      }) do
+        with_tag("comfy--cms--page--index-item-component", with: {
+          "data-components--page--index-item-id-value": page_a.id,
+          "data-move-path":                             move_comfy_admin_cms_site_page_path(page_a.site, page_a)
+        })
+      end
+    end
   end
 end

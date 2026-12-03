@@ -8,13 +8,15 @@ export default class extends Controller {
     if (Sortable.get(this.element)) return
 
     this.sortable = Sortable.create(this.element, {
-      handle: ".sortable-handle",
+      handle:    ".sortable-handle",
       animation: 150,
-      onEnd: this.finishDragging.bind(this)
+      onEnd:     this.finishDragging.bind(this)
     })
   }
 
   async finishDragging(event) {
-    console.log('done dragging')
+    await patch(event.item.dataset.movePath, {
+      body: JSON.stringify({ position: event.newIndex })
+    })
   }
 }
