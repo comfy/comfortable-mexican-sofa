@@ -1,0 +1,56 @@
+comfy--cms--page--index-item-component {
+  display: block;
+  .page {
+    background-color: white;
+    border-radius:    0.25rem;
+    display:          flex;
+    align-items:      center;
+    gap:              0.5rem;
+    margin-bottom:    0.5rem;
+    padding:          0.5rem;
+    .toggle {
+      width: 1rem;
+      button {
+        svg {
+          width:      1rem;
+          transition: transform 0.1s ease-out;
+        }
+        &[aria-expanded="true"] svg {
+          transform: rotate(90deg);
+        }
+      }
+    }
+    .icon {
+      &.sortable-handle {
+        cursor: move;
+      }
+      svg {
+        height: 2rem;
+        color:  var(--gray-500);
+      }
+    }
+    .info .url {
+      font-size: var(--font-size-xs);
+    }
+    .categories {
+      min-width:   20rem;
+      margin-left: auto;
+    }
+    .links {
+      display: flex;
+      gap:     0.25rem;
+    }
+  }
+  .page-children {
+    margin-left: 1.5rem;
+    &.hidden {
+      display: none;
+    }
+  }
+
+  &.sortable-chosen {
+    .page {
+      background-color: var(--blue-100);
+    }
+  }
+}

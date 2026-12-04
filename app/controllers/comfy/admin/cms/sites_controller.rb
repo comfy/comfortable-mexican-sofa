@@ -24,12 +24,13 @@ class Comfy::Admin::Cms::SitesController < Comfy::Admin::Cms::BaseController
   end
 
   def create
-    @site.save!
-    flash[:success] = I18n.t("comfy.admin.cms.sites.created")
-    redirect_to comfy_admin_cms_site_layouts_path(@site)
-  rescue ActiveRecord::RecordInvalid
-    flash.now[:danger] = I18n.t("comfy.admin.cms.sites.creation_failure")
-    render action: :new
+    if @site.save
+      flash[:success] = I18n.t("comfy.admin.cms.sites.created")
+      redirect_to comfy_admin_cms_site_layouts_path(@site)
+    else
+      flash.now[:danger] = I18n.t("comfy.admin.cms.sites.creation_failure")
+      render action: :new, status: :unprocessable_content
+    end
   end
 
   def update
