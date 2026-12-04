@@ -110,6 +110,13 @@ RSpec.describe Comfy::Cms::ActsAsTreeConcern do
     end
   end
 
+  describe "#siblings" do
+    it "returns sibling records" do
+      expect(page_a.siblings).to contain_exactly(page_b)
+      expect(root_page.siblings).to be_blank
+    end
+  end
+
   describe "#destroy" do
     it "destroys entire tree" do
       expect do

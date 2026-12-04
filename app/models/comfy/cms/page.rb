@@ -4,6 +4,7 @@ class Comfy::Cms::Page < Comfy::Cms::ApplicationRecord
   include Comfy::Cms::ActsAsTreeConcern
   include Comfy::Cms::WithFragmentsConcern
   include Comfy::Cms::WithCategories
+  include Comfy::Cms::WithPositionConcern
 
   self.table_name = "comfy_cms_pages"
 

@@ -13,8 +13,8 @@ class ActionDispatch::Routing::Mapper
             end
           end
 
-          concern :with_sortable do
-            patch :move, on: :member
+          concern :with_sorting do
+            patch :sort, on: :collection
           end
 
           concern :with_form_fragments do
@@ -23,7 +23,7 @@ class ActionDispatch::Routing::Mapper
 
           resources :sites do
             resources :pages do
-              concerns :with_sortable
+              concerns :with_sorting
               concerns :with_form_fragments
               concerns :with_revisions, controller: "revisions/page"
 
@@ -34,16 +34,16 @@ class ActionDispatch::Routing::Mapper
             end
 
             resources :files do
-              concerns :with_sortable
+              concerns :with_sorting
             end
 
             resources :layouts do
-              concerns :with_sortable
+              concerns :with_sorting
               concerns :with_revisions, controller: "revisions/layout"
             end
 
             resources :snippets do
-              concerns :with_sortable
+              concerns :with_sorting
               concerns :with_revisions, controller: "revisions/snippet"
             end
 

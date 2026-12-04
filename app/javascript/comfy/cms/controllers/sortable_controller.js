@@ -8,15 +8,16 @@ export default class extends Controller {
     if (Sortable.get(this.element)) return
 
     this.sortable = Sortable.create(this.element, {
-      handle:    ".sortable-handle",
-      animation: 150,
-      onEnd:     this.finishDragging.bind(this)
+      handle:     ".sortable-handle",
+      dataIdAttr: "data-sortable-id",
+      animation:  150,
+      onEnd:      this.finishDragging.bind(this)
     })
   }
 
   async finishDragging(event) {
-    await patch(event.item.dataset.movePath, {
-      body: JSON.stringify({ position: event.newIndex })
-    })
+    await patch(event.item.dataset.sortPath, {
+      body: JSON.stringify({ sorted_ids: this.sortable.toArray() })
+    });
   }
 }

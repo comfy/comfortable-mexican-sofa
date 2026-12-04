@@ -57,6 +57,10 @@ module Comfy::Cms::ActsAsTreeConcern
     children.flat_map { |child| [child] + child.descendants }
   end
 
+  def siblings
+    self.class.where(parent_id: parent_id, site_id: site_id).where.not(id: id)
+  end
+
 private
 
   def validate_parent_id

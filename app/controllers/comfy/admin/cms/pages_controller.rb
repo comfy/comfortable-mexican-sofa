@@ -7,7 +7,7 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
 
   before_action :check_for_layouts, only: %i[new edit]
   before_action :build_page,        only: %i[new create]
-  before_action :load_page,         only: %i[edit update destroy move]
+  before_action :load_page,         only: %i[edit update destroy]
 
   before_action :authorize
 
@@ -56,8 +56,8 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
     redirect_to action: :index
   end
 
-  def move
-    @page.move_to(params[:position])
+  def sort
+    @site.pages.set_positions!(params[:sorted_ids])
     head :ok
   end
 
@@ -116,7 +116,7 @@ protected
 
   def load_page
     @page = @site.pages.find(params[:id])
-    @page.attributes = page_params
+    # @page.attributes = page_params
   rescue ActiveRecord::RecordNotFound
     flash[:danger] = I18n.t("comfy.admin.cms.pages.not_found")
     redirect_to action: :index

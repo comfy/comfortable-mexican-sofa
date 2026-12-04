@@ -74,7 +74,8 @@ RSpec.describe Comfy::Cms::Page::IndexItemComponent do
       }) do
         with_tag("comfy--cms--page--index-item-component", with: {
           "data-components--page--index-item-id-value": page_a.id,
-          "data-move-path":                             move_comfy_admin_cms_site_page_path(page_a.site, page_a)
+          "data-sortable-id":                           page_a.id,
+          "data-sort-path":                             sort_comfy_admin_cms_site_pages_path(page_a.site)
         })
       end
     end

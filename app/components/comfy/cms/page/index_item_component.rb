@@ -51,7 +51,8 @@ class Comfy::Cms::Page::IndexItemComponent < Comfy::BaseComponent
       data: {
         controller:                              "components--page--index-item",
         "components--page--index-item-id-value": @page.id,
-        move_path:                               move_comfy_admin_cms_site_page_path(@site, @page)
+        "sortable-id":                           @page.id,
+        sort_path:                               sort_comfy_admin_cms_site_pages_path(@site)
       }
     }
   end
