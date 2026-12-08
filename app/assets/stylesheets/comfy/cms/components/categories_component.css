@@ -1,0 +1,15 @@
+comfy--cms--categories-component {
+  display:   flex;
+  gap:       0.5rem;
+  flex-wrap: wrap;
+  a {
+    display:          block;
+    font-size:        var(--font-size-xs);
+    background-color: var(--gray-50);
+    padding:          0.25rem 0.5rem;
+    border-radius:    0.25rem;
+    &:hover, &:active, &.selected {
+      background-color: var(--gray-200);
+    }
+  }
+}

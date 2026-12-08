@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-class Comfy::Cms::File < ActiveRecord::Base
+class Comfy::Cms::File < Comfy::Cms::ApplicationRecord
 
   self.table_name = "comfy_cms_files"
 
-  include Comfy::Cms::WithCategories
+  include Comfy::Cms::WithCategoriesConcern
 
   VARIANT_SIZE = {
     redactor: { resize: "100x75^",   gravity: "center", crop: "100x75+0+0" },

@@ -16,16 +16,11 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
   def index
     return redirect_to action: :new if site_has_no_pages?
 
-    return index_for_redactor if params[:source] == "redactor"
+    @pages = @site.pages.includes(:categories)
 
-    @pages_by_parent = pages_grouped_by_parent
-
-    @pages =
-      if params[:categories].present?
-        @site.pages.includes(:categories).for_category(params[:categories]).order(:label)
-      else
-        [@site.pages.root].compact
-      end
+    if params[:categories].present?
+      @pages = @pages.for_category(params[:categories]).order(:label)
+    end
   end
 
   def new
@@ -37,12 +32,13 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
   end
 
   def create
-    @page.save!
-    flash[:success] = I18n.t("comfy.admin.cms.pages.created")
-    redirect_to action: :edit, id: @page
-  rescue ActiveRecord::RecordInvalid
-    flash.now[:danger] = I18n.t("comfy.admin.cms.pages.creation_failure")
-    render action: :new
+    if @page.save!
+      flash[:success] = I18n.t("comfy.admin.cms.pages.created")
+      redirect_to action: :edit, id: @page
+    else
+      flash.now[:danger] = I18n.t("comfy.admin.cms.pages.creation_failure")
+      render action: :new
+    end
   end
 
   def update
@@ -60,25 +56,20 @@ class Comfy::Admin::Cms::PagesController < Comfy::Admin::Cms::BaseController
     redirect_to action: :index
   end
 
+  def sort
+    @site.pages.set_positions!(params[:sorted_ids])
+    head :ok
+  end
+
   def form_fragments
     @page = @site.pages.find_by(id: params[:id]) || @site.pages.new
     @page.layout = @site.layouts.find_by(id: params[:layout_id])
 
     render(
-      partial:  "comfy/admin/cms/fragments/form_fragments",
-      locals:   { record: @page, scope: :page },
-      layout:   false
+      partial: "comfy/admin/cms/fragments/form_fragments",
+      locals:  { record: @page, scope: :page },
+      layout:  false
     )
-  end
-
-  def toggle_branch
-    @pages_by_parent = pages_grouped_by_parent
-    @page = @site.pages.find(params[:id])
-    s   = (session[:cms_page_tree] ||= [])
-    id  = @page.id.to_s
-    s.member?(id) ? s.delete(id) : s << id
-  rescue ActiveRecord::RecordNotFound
-    render nothing: true
   end
 
 protected
@@ -125,7 +116,7 @@ protected
 
   def load_page
     @page = @site.pages.find(params[:id])
-    @page.attributes = page_params
+    # @page.attributes = page_params
   rescue ActiveRecord::RecordNotFound
     flash[:danger] = I18n.t("comfy.admin.cms.pages.not_found")
     redirect_to action: :index

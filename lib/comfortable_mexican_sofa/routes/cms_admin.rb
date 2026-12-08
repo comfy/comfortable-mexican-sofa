@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class ActionDispatch::Routing::Mapper
-
   def comfy_route_cms_admin(path: "admin")
     scope module: :comfy, as: :comfy do
       scope module: :admin do
@@ -9,13 +8,13 @@ class ActionDispatch::Routing::Mapper
           get "/", to: "base#jump"
 
           concern :with_revisions do |options|
-            resources :revisions, options.merge(only: %i[index show]) do
+            resources :revisions, **options.merge(only: %i[index show]) do
               patch :revert, on: :member
             end
           end
 
-          concern :with_reorder do
-            put :reorder, on: :collection
+          concern :with_sorting do
+            patch :sort, on: :collection
           end
 
           concern :with_form_fragments do
@@ -24,11 +23,9 @@ class ActionDispatch::Routing::Mapper
 
           resources :sites do
             resources :pages do
-              concerns :with_reorder
+              concerns :with_sorting
               concerns :with_form_fragments
               concerns :with_revisions, controller: "revisions/page"
-
-              get :toggle_branch,  on: :member
 
               resources :translations, except: [:index] do
                 concerns :with_form_fragments
@@ -36,15 +33,17 @@ class ActionDispatch::Routing::Mapper
               end
             end
 
-            resources :files, concerns: [:with_reorder]
+            resources :files do
+              concerns :with_sorting
+            end
 
             resources :layouts do
-              concerns :with_reorder
+              concerns :with_sorting
               concerns :with_revisions, controller: "revisions/layout"
             end
 
             resources :snippets do
-              concerns :with_reorder
+              concerns :with_sorting
               concerns :with_revisions, controller: "revisions/snippet"
             end
 
@@ -54,5 +53,4 @@ class ActionDispatch::Routing::Mapper
       end
     end
   end
-
 end
