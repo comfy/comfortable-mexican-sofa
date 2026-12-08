@@ -3,7 +3,7 @@
 class Comfy::Cms::Snippet < Comfy::Cms::ApplicationRecord
   self.table_name = "comfy_cms_snippets"
 
-  include Comfy::Cms::WithCategories
+  include Comfy::Cms::WithCategoriesConcern
 
   cms_has_revisions_for :content
 

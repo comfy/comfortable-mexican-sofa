@@ -7,6 +7,7 @@ plugins:
 AllCops:
   NewCops: enable
   Include:
+    - "app/models/concerns/comfy/cms/**/*"
     - "lib/comfortable_mexican_sofa/content/**/*"
     - "spec/**/*.rb"
   Exclude:
@@ -63,6 +64,9 @@ Style/ClassAndModuleChildren:
   Enabled: false
 
 Style/Documentation:
+  Enabled: false
+
+Style/Lambda:
   Enabled: false
 
 # -- Metrics ------------------------------------------------------------------

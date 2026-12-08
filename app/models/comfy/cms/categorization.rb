@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class Comfy::Cms::Categorization < Comfy::Cms::ApplicationRecord
-
   self.table_name = "comfy_cms_categorizations"
 
   # -- Relationships -----------------------------------------------------------
@@ -12,5 +11,4 @@ class Comfy::Cms::Categorization < Comfy::Cms::ApplicationRecord
   # -- Validations -------------------------------------------------------------
   validates :category_id,
     uniqueness: { scope: %i[categorized_type categorized_id] }
-
 end

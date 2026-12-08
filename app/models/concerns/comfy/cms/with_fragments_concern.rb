@@ -81,8 +81,8 @@ module Comfy::Cms::WithFragmentsConcern
   # Rendered content of the page. We grab whatever layout is associated with the
   # page and feed its content tokens to the renderer while passing this page as
   # context.
-  def render(n = nodes)
-    renderer.render(n)
+  def render(nodes_to_render = nodes)
+    renderer.render(nodes_to_render)
   end
 
   # If content_cache column is populated we don't need to call render for this
@@ -106,7 +106,7 @@ module Comfy::Cms::WithFragmentsConcern
 
   # Blanking cache on page saves so it can be regenerated on access
   def clear_content_cache
-    write_attribute(:content_cache, nil)
+    self[:content_cache] = nil
   end
 
 protected
@@ -116,7 +116,7 @@ protected
   end
 
   def nodes
-    return [] unless layout.present?
+    return [] if layout.blank?
 
     tokens = layout.content_tokens
     renderer.nodes(tokens)
